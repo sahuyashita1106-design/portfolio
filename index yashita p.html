@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashita Sahu | Fullstack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette - Pink Theme */
+            --bg-dark: #0a0a0a; /* Very dark background */
+            --bg-card: #161616; /* Slightly lighter for cards */
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-pink: #ff4081; /* Vibrant Pink */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth; /* Smooth scrolling between sections */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scrollbar */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* ================= HEADER / NAV ================= */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8); /* Semi-transparent background */
+            backdrop-filter: blur(10px); /* Modern blur effect */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--accent-pink); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li { margin-left: 30px; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        /* Nav Link Hover Effect (Pink Underline) */
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-pink);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        nav ul li a:hover::after { width: 100%; }
+        nav ul li a:hover { color: var(--accent-pink); }
+
+
+        /* ================= SECTIONS COMMON STYLE ================= */
+        section {
+            min-height: 100vh; /* Each section takes full viewport height */
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Pink line under section titles */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-pink);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+
+        /* ================= HERO SECTION ================= */
+        #home {
+            padding-top: 150px;
+            align-items: flex-start;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .hero-text h3 {
+            font-size: 1.2rem;
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span { color: var(--accent-pink); }
+
+        .hero-text p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        /* Pink glowing circle behind the image */
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(80px); /* Creates the glow effect */
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .hero-img {
+            width: 380px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 30px;
+            /* Initial state for 3D tilt animation */
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            border: 3px solid rgba(255, 64, 129, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-pink);
+            color: var(--text-primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid var(--accent-pink);
+        }
+        .btn:hover {
+            background: transparent;
+            color: var(--accent-pink);
+        }
+
+
+        /* ================= PROJECTS SECTION ================= */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            /* 3D Tilt Properties */
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            cursor: pointer;
+        }
+
+        .project-img-placeholder {
+            height: 200px;
+            background: #2a2a2a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-secondary);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        /* Pink overlay on hover */
+        .project-img-placeholder::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: var(--accent-pink);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .project-card:hover .project-img-placeholder::after { opacity: 0.3; }
+
+
+        .project-info {
+            padding: 25px;
+            /* Ensures text appears slightly "above" the card in 3D */
+            transform: translateZ(20px); 
+        }
+
+        .project-info h4 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--accent-pink);
+        }
+
+        .project-info p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .tech-stack span {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: rgba(255, 64, 129, 0.1);
+            color: var(--accent-pink);
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-right: 8px;
+        }
+
+
+        /* ================= CONTACT & FOOTER ================= */
+        .contact-content {
+            text-align: center;
+            width: 100%;
+        }
+        .contact-content p {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .email-link {
+            font-size: 2rem;
+            color: var(--accent-pink);
+            text-decoration: none;
+            font-weight: 800;
+        }
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            margin-top: auto; /* Pushes footer to bottom if content is short */
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 992px) {
+            .hero-content { flex-direction: column-reverse; text-align: center; }
+            .hero-text p { margin: 0 auto 40px; }
+            .hero-image-container { margin-bottom: 50px; }
+            .hero-text h1 { font-size: 3rem; }
+            nav ul { display: none; /* Simple mobile hide for now */ }
+        }
+
+        @media (max-width: 768px) {
+             .hero-img { width: 300px; height: 300px; }
+             .email-link { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">Yashita<span>.</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h3>Hi there, I am</h3>
+                    <h1>Yashita Sahu<span>.</span></h1>
+                    <p>A Fullstack Developer and 2nd-year CSE Core student. I blend engineering principles with modern web technologies to build interactive and functional digital experiences.</p>
+                    <a href="#contact" class="btn">Let's Talk</a>
+                </div>
+                <div class="hero-image-container">
+                    <img src="profile.jpg" alt="Yashita Sahu" class="hero-img js-tilt">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Selected Projects</h2>
+            <div class="project-grid">
+                
+                <div class="project-card js-tilt">
+                    <div class="project-img-placeholder">Project Image</div>
+                    <div class="project-info">
+                        <h4>E-Commerce Dashboard</h4>
+                        <p>A full-stack admin panel for managing products and orders with real-time data visualization.</p>
+                        <div class="tech-stack">
+                            <span>React</span><span>Node.js</span><span>MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card js-tilt">
+                    <div class="project-img-placeholder">Project Image</div>
+                    <div class="project-info">
+                        <h4>AI Task Manager</h4>
+                        <p>A smart to-do list application that uses AI to categorize and prioritize your daily tasks automatically.</p>
+                        <div class="tech-stack">
+                            <span>Python</span><span>Flask</span><span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card js-tilt">
+                    <div class="project-img-placeholder">Project Image</div>
+                    <div class="project-info">
+                        <h4>University Portal Redesign</h4>
+                        <p>A modern UI/UX concept for a student portal, focusing on accessibility and mobile responsiveness.</p>
+                        <div class="tech-stack">
+                            <span>HTML/CSS</span><span>JavaScript</span><span>Figma</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container contact-content">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>I'm currently looking for new opportunities and collaborations. Whether you have a question or just want to say hi, my inbox is always open!</p>
+            <a href="mailto:sahuyashita1106@gmail.com" class="email-link">sahuyashita1106@gmail.com</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by Yashita Sahu © 2023</p>
+    </footer>
+
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script type="text/javascript">
+        // Initialize the tilt effect on all elements with the class 'js-tilt'
+        VanillaTilt.init(document.querySelectorAll(".js-tilt"), {
+            max: 15,     // Max tilt rotation (degrees)
+            speed: 400,  // Speed of the enter/exit transition
+            glare: true, // Add a light glare effect
+            "max-glare": 0.3, // Opacity of the glare
+            scale: 1.05  // Slightly zoom in on hover
+        });
+    </script>
+
+</body>
+</html>
